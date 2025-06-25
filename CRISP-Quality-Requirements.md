@@ -172,3 +172,5 @@ Interoperability through STIX/TAXII standards is fundamental to CRISP's mission.
 - Integration tests with external TAXII server endpoints
 - Compliance testing against STIX/TAXII specifications
 - Manual testing of data exchange with standard threat intelligence tools
+
+Everything that has been done here is in the Architectural Requirements Document.
