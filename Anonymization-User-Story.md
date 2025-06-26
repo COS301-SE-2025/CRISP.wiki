@@ -31,7 +31,7 @@ The CRISP platform must provide sophisticated anonymization capabilities that pr
   - **LOW**: Minimal anonymization (e.g., last octet of IP addresses)
   - **MEDIUM**: Partial anonymization (e.g., last two octets of IP addresses, domain suffixes)
   - **HIGH**: Significant anonymization (preserving only essential threat context)
-  - **FULL**: Complete anonymization (generic indicators only)
+  
 
 #### **AC1.3** - Data Type-Specific Policies (Functional)
 - I can configure different anonymization strategies for different indicator types:
