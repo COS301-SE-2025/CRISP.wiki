@@ -173,7 +173,7 @@ The following quality requirements are prioritized from highest to lowest priori
 The CRISP system implements a **Service-Oriented Architecture** with **Layered Components** and **Event-Driven Processing**. The architecture is designed to support secure, scalable threat intelligence sharing between educational institutions while maintaining data confidentiality through sophisticated anonymization techniques.
 
 ### High-Level Architecture Diagram
-
+```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                           CRISP System Architecture                          │
 ├─────────────────────────────────────────────────────────────────────────────┤
@@ -249,289 +249,253 @@ The CRISP system implements a **Service-Oriented Architecture** with **Layered C
 │  ║                                                                       ║  │
 │  ╚═══════════════════════════════════════════════════════════════════════╝  │
 └─────────────────────────────────────────────────────────────────────────────┘
+```
+
+## Core Architectural Components
+
+### 1. Presentation Layer
+**Component**: React.js Web Application
+
+- **Responsibility**: User interface for threat intelligence management, dashboard visualization, data sharing controls, and administrative functions
+- **Design Decision**: Single-page application with client-side routing using Material-UI components and D3.js for data visualization
+- **Constraint Satisfaction**: Provides remotely accessible web interface enabling secure threat intelligence sharing between institutions
+- **Design Pattern**: Component-based architecture with Redux for state management
+
+### 2. API Gateway Layer
+**Component**: Nginx Reverse Proxy with Load Balancer
+
+- **Responsibility**: Request routing, load balancing, SSL termination, rate limiting, and API versioning
+- **Design Decision**: Centralized entry point for all external requests to simplify security boundary management and enable horizontal scaling
+- **Constraint Satisfaction**: Provides secure access control and supports high availability requirements for 24/7 threat intelligence operations
+- **Justification**: Essential for microservices architecture to manage cross-cutting concerns like security and monitoring
+
+### 3. Application Service Layer
+**Components**: Microservices implemented with Django REST Framework
+
+#### Authentication & Authorization Service:
+- **Responsibility**: User authentication, JWT token management, role-based access control (RBAC), and session management
+- **Design Pattern**: Repository pattern with JWT token-based authentication and Observer pattern for session monitoring
+- **Justification**: Centralized security service ensures consistent access control across all threat intelligence operations and maintains audit trails
+- **Constraint Satisfaction**: Implements secure authentication required for sensitive threat data sharing between institutions
+
+#### Threat Intelligence Service:
+- **Responsibility**: Core threat data processing, STIX object management, indicator analysis, and TTP correlation
+- **Design Pattern**: Factory pattern for STIX object creation, Strategy pattern for data processing algorithms, Repository pattern for data access
+- **Justification**: Handles primary business logic for threat intelligence processing while maintaining STIX 2.1 compliance and data integrity
+- **Integration**: Leverages provided IndicatorService, TTPService, and STIX object components for standardized threat data handling
+
+#### Anonymization Engine:
+- **Responsibility**: Data anonymization based on trust relationships, institutional policies, and configurable anonymization levels
+- **Design Pattern**: Strategy pattern with different anonymization algorithms per data type, Decorator pattern for layered anonymization
+- **Justification**: Isolated service ensures consistent anonymization policies across all data sharing operations while preserving threat intelligence utility
+- **Constraint Satisfaction**: Enables secure sharing of sensitive threat data between institutions with varying trust levels
+
+#### STIX/TAXII Service:
+- **Responsibility**: STIX/TAXII protocol compliance, threat intelligence exchange, collection management, and standardized communication
+- **Design Pattern**: Facade pattern to hide STIX/TAXII implementation complexity, Adapter pattern for different TAXII versions
+- **Justification**: Dedicated service ensures protocol compliance and enables interoperability with external threat intelligence platforms
+- **Integration**: Implements provided StixTaxiiService and OTXTaxiiService for comprehensive threat feed management
+
+#### External Feed Integration Service:
+- **Responsibility**: Consuming AlienVault OTX feeds, normalizing external threat intelligence sources, and scheduled data synchronization
+- **Design Pattern**: Adapter pattern for different feed formats, Observer pattern for feed update notifications
+- **Justification**: Isolated integration service prevents external dependencies from affecting core system stability
+- **AlienVault OTX Integration**: Utilizes provided OTXTaxiiService for seamless integration with AlienVault OTX TAXII collections
+
+#### Trust Management Service:
+- **Responsibility**: Managing inter-institutional trust relationships, access control policies, sharing agreements, and audit logging
+- **Design Pattern**: Policy pattern for trust evaluation, Command pattern for trust operations
+- **Justification**: Centralized trust management ensures consistent sharing policies and enables controlled threat intelligence collaboration
+- **Observer Integration**: Leverages provided ThreatFeed Observer pattern for real-time trust relationship updates
+
+#### Threat Feed Connector Service:
+- **Responsibility**: Automated threat feed consumption, data validation, error handling, and retry mechanisms
+- **Design Pattern**: Factory pattern for feed processors, Chain of Responsibility for data validation pipeline
+- **Justification**: Manages complex feed integration workflows while maintaining system reliability and data quality
+- **Celery Integration**: Implements provided taxii_tasks for distributed feed processing and scheduling
+
+### 4. Message Queue Layer
+**Component**: RabbitMQ Message Broker
+
+- **Responsibility**: Asynchronous communication between services, event-driven processing, and distributed task management
+- **Design Decision**: Persistent message queues with delivery acknowledgments and dead letter queues for error handling
+- **Justification**: Enables loose coupling between services, supports distributed architecture requirements, and ensures reliable message delivery
+- **Observer Pattern Integration**: Facilitates real-time notifications when threat feeds are updated or trust relationships change
+
+### 5. Data Layer
+**Components**: PostgreSQL Primary Database, Redis Cache, File Storage
+
+#### PostgreSQL Database:
+- **Responsibility**: Primary data storage for threat intelligence, user data, institutional relationships, and comprehensive audit logs
+- **Design Decision**: Relational database with JSONB fields for flexible STIX object storage and complex relationship modeling
+- **Justification**: Provides ACID compliance, advanced security features, complex query capabilities for threat correlation, and robust data integrity
+- **Repository Pattern**: Implements provided repository classes (IndicatorRepository, ThreatFeedRepository, TTPRepository) for clean data access abstraction
+
+#### Redis Cache:
+- **Responsibility**: Session storage, frequently accessed threat data caching, and temporary processing data
+- **Design Decision**: In-memory storage with persistence for high-performance data access and session management
+- **Justification**: Dramatically improves response times for threat intelligence queries and reduces database load for real-time operations
+
+#### File Storage:
+- **Responsibility**: STIX bundle storage, report generation, log archival, and backup management
+- **Design Decision**: Structured file storage with versioning and access controls
+- **Justification**: Supports large threat intelligence datasets and provides efficient storage for compliance and audit requirements
+
+## 6. Quality Requirements Implementation
+
+### 6.1 Security (Priority 1)
+- **Quantification**: 100% encrypted data in transit (TLS 1.3), 99.9% successful authentication attempts
+- **Implementation**:
+  - End-to-end encryption
+  - Multi-factor authentication
+  - API key rotation every 90 days
+  - Regular security scanning with OWASP ZAP
+
+### 6.2 Availability (Priority 2)
+- **Quantification**: 99.5% uptime, < 4 hours downtime per month
+- **Implementation**:
+  - Load balancing across multiple instances
+  - Database replication and failover
+  - Health checks and auto-recovery
+  - Monitoring with Prometheus/Grafana
+
+### 6.3 Scalability (Priority 3)
+- **Quantification**: Support 50+ concurrent users, process 1000+ IOCs per minute
+- **Implementation**:
+  - Horizontal scaling of microservices
+  - Database sharding for large datasets
+  - Caching with Redis
+  - Asynchronous processing with RabbitMQ
+
+### 6.4 Performance (Priority 4)
+- **Quantification**: < 2 seconds API response time, < 5 seconds dashboard load time
+- **Implementation**:
+  - Database query optimization
+  - API response caching
+  - Frontend code splitting
+  - CDN for static assets
+
+### 6.5 Interoperability (Priority 5)
+- **Quantification**: 100% STIX 2.1/TAXII 2.1 compliance, support for 3+ external feeds
+- **Implementation**:
+  - Standards-compliant APIs
+  - AlienVault OTX integration
+  - MISP compatibility layer
+  - Custom feed adapters
+
+## 7. Data Flow Architecture
+
+### 7.1 Threat Intelligence Ingestion Flow
+1. External Feeds → Threat Feed Connector
+2. Threat Feed Connector → Data Processor Service
+3. Data Processor Service → Anonymization Engine
+4. Anonymization Engine → Threat Repository
+5. Threat Repository → STIX/TAXII Service
+
+### 7.2 User Interaction Flow
+1. Web Client → API Gateway
+2. API Gateway → Authentication Service
+3. Authentication Service → Core Services
+4. Core Services → Threat Repository
+5. Threat Repository → Web Interface
+
+### 7.3 Inter-CRISP Communication Flow
+1. External CRISP → API Gateway
+2. API Gateway → Trust Manager Service
+3. Trust Manager Service → STIX/TAXII Service
+4. STIX/TAXII Service → Threat Repository
+
+## 8. Technology Stack Summary
+
+### Backend
+- **Language**: Python 3.9+
+- **Framework**: Django 4.2+ with Django REST Framework
+- **Database**: PostgreSQL 13+
+- **Cache**: Redis 7+
+- **Message Broker**: RabbitMQ 3.11+
+- **Web Server**: Nginx 1.20+
+
+### Frontend
+- **Framework**: React.js 18+
+- **UI Library**: Material-UI 5+
+- **Visualization**: D3.js 7+
+- **State Management**: Redux Toolkit
+- **Build Tool**: Vite
+
+### External Integrations
+- **Threat Intelligence**: AlienVault OTX TAXII Server
+- **Standards**: STIX 2.1, TAXII 2.1
+- **MISP Integration**: PyMISP library
+- **Anonymization**: Custom CRISP Anonymization System
+
+### DevOps & Infrastructure
+- **Containerization**: Docker + Docker Compose
+- **Orchestration**: Kubernetes (production)
+- **CI/CD**: GitHub Actions
+- **Monitoring**: Prometheus + Grafana
+- **Logging**: ELK Stack (Elasticsearch, Logstash, Kibana)
+- **Security Scanning**: OWASP ZAP, Bandit, Safety
+
+### Security Tools
+- **Secrets Management**: HashiCorp Vault
+- **Vulnerability Assessment**: OpenVAS
+- **Static Analysis**: SonarQube
+- **Dependency Scanning**: Snyk
+
+## 9. Deployment Architecture
+
+### Development Environment
+- Docker Compose for local development
+- SQLite for lightweight testing
+- Mock external services
+
+### Production Environment
+- Kubernetes cluster deployment
+- PostgreSQL with read replicas
+- Redis cluster for high availability
+- Load balancers for traffic distribution
+- Monitoring and alerting systems
+
+## 10. Architectural Constraints
+
+### Technical Constraints
+- Must comply with STIX 2.1 and TAXII 2.1 standards
+- Support for AlienVault OTX integration required
+- Linux-based deployment environment
+- Docker containerization mandatory
+
+### Business Constraints
+- Data anonymization requirements for information sharing
+- Trust relationship management between organizations
+- Compliance with cybersecurity regulations
+- Support for on-premises deployment
+
+### Operational Constraints
+- 24/7 availability requirements
+- Automated backup and recovery procedures
+- Comprehensive audit logging
+- Regular security assessments
+
+## 11. Integration Points
+
+### AlienVault OTX Integration
+- TAXII 2.1 client implementation
+- OTX API integration for additional threat data
+- Automated synchronization scheduling
+- Error handling and retry mechanisms
+
+### MISP Integration
+- PyMISP library for data exchange
+- Attribute mapping between MISP and STIX formats
+- Event synchronization capabilities
+- Trust group management
+
+### External CRISP Instances
+- Peer-to-peer threat sharing
+- Trust relationship establishment
+- Data sharing policy enforcement
+- Conflict resolution mechanisms
 
-### Core Architectural Components
-
-1. Presentation Layer
-Component: React.js Web Application
-
-Responsibility: User interface for threat intelligence management, dashboard visualization, data sharing controls, and administrative functions
-Design Decision: Single-page application with client-side routing using Material-UI components and D3.js for data visualization
-Constraint Satisfaction: Provides remotely accessible web interface enabling secure threat intelligence sharing between institutions
-Design Pattern: Component-based architecture with Redux for state management
-
-2. API Gateway Layer
-Component: Nginx Reverse Proxy with Load Balancer
-
-Responsibility: Request routing, load balancing, SSL termination, rate limiting, and API versioning
-Design Decision: Centralized entry point for all external requests to simplify security boundary management and enable horizontal scaling
-Constraint Satisfaction: Provides secure access control and supports high availability requirements for 24/7 threat intelligence operations
-Justification: Essential for microservices architecture to manage cross-cutting concerns like security and monitoring
-
-3. Application Service Layer
-Components: Microservices implemented with Django REST Framework
-Authentication & Authorization Service:
-
-Responsibility: User authentication, JWT token management, role-based access control (RBAC), and session management
-Design Pattern: Repository pattern with JWT token-based authentication and Observer pattern for session monitoring
-Justification: Centralized security service ensures consistent access control across all threat intelligence operations and maintains audit trails
-Constraint Satisfaction: Implements secure authentication required for sensitive threat data sharing between institutions
-
-Threat Intelligence Service:
-
-Responsibility: Core threat data processing, STIX object management, indicator analysis, and TTP correlation
-Design Pattern: Factory pattern for STIX object creation, Strategy pattern for data processing algorithms, Repository pattern for data access
-Justification: Handles primary business logic for threat intelligence processing while maintaining STIX 2.1 compliance and data integrity
-Integration: Leverages provided IndicatorService, TTPService, and STIX object components for standardized threat data handling
-
-Anonymization Engine:
-
-Responsibility: Data anonymization based on trust relationships, institutional policies, and configurable anonymization levels
-Design Pattern: Strategy pattern with different anonymization algorithms per data type, Decorator pattern for layered anonymization
-Justification: Isolated service ensures consistent anonymization policies across all data sharing operations while preserving threat intelligence utility
-Constraint Satisfaction: Enables secure sharing of sensitive threat data between institutions with varying trust levels
-
-STIX/TAXII Service:
-
-Responsibility: STIX/TAXII protocol compliance, threat intelligence exchange, collection management, and standardized communication
-Design Pattern: Facade pattern to hide STIX/TAXII implementation complexity, Adapter pattern for different TAXII versions
-Justification: Dedicated service ensures protocol compliance and enables interoperability with external threat intelligence platforms
-Integration: Implements provided StixTaxiiService and OTXTaxiiService for comprehensive threat feed management
-
-External Feed Integration Service:
-
-Responsibility: Consuming AlienVault OTX feeds, normalizing external threat intelligence sources, and scheduled data synchronization
-Design Pattern: Adapter pattern for different feed formats, Observer pattern for feed update notifications
-Justification: Isolated integration service prevents external dependencies from affecting core system stability
-AlienVault OTX Integration: Utilizes provided OTXTaxiiService for seamless integration with AlienVault OTX TAXII collections
-
-Trust Management Service:
-
-Responsibility: Managing inter-institutional trust relationships, access control policies, sharing agreements, and audit logging
-Design Pattern: Policy pattern for trust evaluation, Command pattern for trust operations
-Justification: Centralized trust management ensures consistent sharing policies and enables controlled threat intelligence collaboration
-Observer Integration: Leverages provided ThreatFeed Observer pattern for real-time trust relationship updates
-
-Threat Feed Connector Service:
-
-Responsibility: Automated threat feed consumption, data validation, error handling, and retry mechanisms
-Design Pattern: Factory pattern for feed processors, Chain of Responsibility for data validation pipeline
-Justification: Manages complex feed integration workflows while maintaining system reliability and data quality
-Celery Integration: Implements provided taxii_tasks for distributed feed processing and scheduling
-
-4. Message Queue Layer
-Component: RabbitMQ Message Broker
-
-Responsibility: Asynchronous communication between services, event-driven processing, and distributed task management
-Design Decision: Persistent message queues with delivery acknowledgments and dead letter queues for error handling
-Justification: Enables loose coupling between services, supports distributed architecture requirements, and ensures reliable message delivery
-Observer Pattern Integration: Facilitates real-time notifications when threat feeds are updated or trust relationships change
-
-5. Data Layer
-Components: PostgreSQL Primary Database, Redis Cache, File Storage
-PostgreSQL Database:
-
-Responsibility: Primary data storage for threat intelligence, user data, institutional relationships, and comprehensive audit logs
-Design Decision: Relational database with JSONB fields for flexible STIX object storage and complex relationship modeling
-Justification: Provides ACID compliance, advanced security features, complex query capabilities for threat correlation, and robust data integrity
-Repository Pattern: Implements provided repository classes (IndicatorRepository, ThreatFeedRepository, TTPRepository) for clean data access abstraction
-
-Redis Cache:
-
-Responsibility: Session storage, frequently accessed threat data caching, and temporary processing data
-Design Decision: In-memory storage with persistence for high-performance data access and session management
-Justification: Dramatically improves response times for threat intelligence queries and reduces database load for real-time operations
-
-File Storage:
-
-Responsibility: STIX bundle storage, report generation, log archival, and backup management
-Design Decision: Structured file storage with versioning and access controls
-Justification: Supports large threat intelligence datasets and provides efficient storage for compliance and audit requirements
-
-6. Quality Requirements Implementation
-6.1 Security (Priority 1)
-
-Quantification: 100% encrypted data in transit (TLS 1.3), 99.9% successful authentication attempts
-Implementation:
-
-End-to-end encryption
-Multi-factor authentication
-API key rotation every 90 days
-Regular security scanning with OWASP ZAP
-
-
-
-6.2 Availability (Priority 2)
-
-Quantification: 99.5% uptime, < 4 hours downtime per month
-Implementation:
-
-Load balancing across multiple instances
-Database replication and failover
-Health checks and auto-recovery
-Monitoring with Prometheus/Grafana
-
-
-
-6.3 Scalability (Priority 3)
-
-Quantification: Support 50+ concurrent users, process 1000+ IOCs per minute
-Implementation:
-
-Horizontal scaling of microservices
-Database sharding for large datasets
-Caching with Redis
-Asynchronous processing with RabbitMQ
-
-
-
-6.4 Performance (Priority 4)
-
-Quantification: < 2 seconds API response time, < 5 seconds dashboard load time
-Implementation:
-
-Database query optimization
-API response caching
-Frontend code splitting
-CDN for static assets
-
-
-
-6.5 Interoperability (Priority 5)
-
-Quantification: 100% STIX 2.1/TAXII 2.1 compliance, support for 3+ external feeds
-Implementation:
-
-Standards-compliant APIs
-AlienVault OTX integration
-MISP compatibility layer
-Custom feed adapters
-
-
-
-7. Data Flow Architecture
-7.1 Threat Intelligence Ingestion Flow
-
-External Feeds → Threat Feed Connector
-Threat Feed Connector → Data Processor Service
-Data Processor Service → Anonymization Engine
-Anonymization Engine → Threat Repository
-Threat Repository → STIX/TAXII Service
-
-7.2 User Interaction Flow
-
-Web Client → API Gateway
-API Gateway → Authentication Service
-Authentication Service → Core Services
-Core Services → Threat Repository
-Threat Repository → Web Interface
-
-7.3 Inter-CRISP Communication Flow
-
-External CRISP → API Gateway
-API Gateway → Trust Manager Service
-Trust Manager Service → STIX/TAXII Service
-STIX/TAXII Service → Threat Repository
-
-8. Technology Stack Summary
-Backend
-
-Language: Python 3.9+
-Framework: Django 4.2+ with Django REST Framework
-Database: PostgreSQL 13+
-Cache: Redis 7+
-Message Broker: RabbitMQ 3.11+
-Web Server: Nginx 1.20+
-
-Frontend
-
-Framework: React.js 18+
-UI Library: Material-UI 5+
-Visualization: D3.js 7+
-State Management: Redux Toolkit
-Build Tool: Vite
-
-External Integrations
-
-Threat Intelligence: AlienVault OTX TAXII Server
-Standards: STIX 2.1, TAXII 2.1
-MISP Integration: PyMISP library
-Anonymization: Custom CRISP Anonymization System
-
-DevOps & Infrastructure
-
-Containerization: Docker + Docker Compose
-Orchestration: Kubernetes (production)
-CI/CD: GitHub Actions
-Monitoring: Prometheus + Grafana
-Logging: ELK Stack (Elasticsearch, Logstash, Kibana)
-Security Scanning: OWASP ZAP, Bandit, Safety
-
-Security Tools
-
-Secrets Management: HashiCorp Vault
-Vulnerability Assessment: OpenVAS
-Static Analysis: SonarQube
-Dependency Scanning: Snyk
-
-9. Deployment Architecture
-Development Environment
-
-Docker Compose for local development
-SQLite for lightweight testing
-Mock external services
-
-Production Environment
-
-Kubernetes cluster deployment
-PostgreSQL with read replicas
-Redis cluster for high availability
-Load balancers for traffic distribution
-Monitoring and alerting systems
-
-10. Architectural Constraints
-Technical Constraints
-
-Must comply with STIX 2.1 and TAXII 2.1 standards
-Support for AlienVault OTX integration required
-Linux-based deployment environment
-Docker containerization mandatory
-
-Business Constraints
-
-Data anonymization requirements for information sharing
-Trust relationship management between organizations
-Compliance with cybersecurity regulations
-Support for on-premises deployment
-
-Operational Constraints
-
-24/7 availability requirements
-Automated backup and recovery procedures
-Comprehensive audit logging
-Regular security assessments
-
-11. Integration Points
-AlienVault OTX Integration
-
-TAXII 2.1 client implementation
-OTX API integration for additional threat data
-Automated synchronization scheduling
-Error handling and retry mechanisms
-
-MISP Integration
-
-PyMISP library for data exchange
-Attribute mapping between MISP and STIX formats
-Event synchronization capabilities
-Trust group management
-
-External CRISP Instances
-
-Peer-to-peer threat sharing
-Trust relationship establishment
-Data sharing policy enforcement
-Conflict resolution mechanisms
 ### Design Pattern Implementation
 
 #### Factory Method Pattern
