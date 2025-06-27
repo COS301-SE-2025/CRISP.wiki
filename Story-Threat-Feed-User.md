@@ -1,281 +1,248 @@
-# User Story: Threat Feed Publishing and Consumption
+# CRISP Threat Feed Consumption Component - User Stories
 
-## Overview
-**As a** CRISP platform user (Security Analyst, Administrator, or External System),  
-**I want to** publish curated threat intelligence feeds and consume relevant threat feeds from external sources and partner organizations  
-**So that** I can contribute to collective cybersecurity defense by sharing my organization's validated threat intelligence while benefiting from timely, relevant threat information from trusted sources and the broader security community.
+## Epic: Automated External Threat Intelligence Integration
 
-## User Roles
-- **Security Analyst**: Front-line security professionals who curate threat intelligence, manage external feed sources, and consume threat data for security operations
-- **Administrator**: System administrators who configure feed access policies, manage organizational publishing settings, and oversee feed validation processes
-- **CRISP System**: The automated platform components that handle feed ingestion, validation, serving, and inter-system communication
-- **External System - Feed Provider**: External threat intelligence providers, partner CRISP instances, and third-party security platforms that provide or consume feeds
-
-## Narrative
-The CRISP platform facilitates comprehensive threat intelligence sharing through standardized feed publishing and consumption mechanisms. Security analysts curate high-quality threat intelligence from their organization's security operations and external sources, while administrators ensure proper access controls and validation standards. The system automatically ingests, validates, and serves threat feeds using STIX/TAXII protocols, enabling seamless integration with external threat intelligence providers and consumer systems. This creates a collaborative ecosystem where organizations can both contribute to and benefit from collective threat intelligence while maintaining appropriate security and trust controls.
+**As a** cybersecurity professional in an educational institution  
+**I want** to automatically consume standardized threat intelligence from external sources  
+**So that** my organization stays informed about emerging threats without manual data collection efforts.
 
 ---
 
-## Acceptance Criteria
+## User Story 1: Admin Configures External TAXII Feed Sources
 
-### 1. Manage External Feed Sources
+**As a** CRISP System Administrator (Admin)  
+**I want** to configure and manage external TAXII 2.1 threat intelligence sources  
+**So that** the platform can automatically consume threat data from trusted external providers.
 
-#### **AC1.1** - External Source Registration (Functional)
-- As a Security Analyst, I can register new external threat intelligence sources:
-  - TAXII server endpoints with authentication credentials
-  - REST API feeds with API keys and authentication methods
-  - Partner CRISP instances with trust certificates
-  - Commercial threat intelligence providers (VirusTotal, AbuseIPDB, etc.)
-  - Government and industry sharing platforms (e.g., MISP instances)
+### Acceptance Criteria:
+- [ ] I can add new external TAXII servers through the admin interface
+- [ ] I can configure authentication credentials (API keys, username/password) for each source
+- [ ] I can set consumption schedules (hourly, daily, weekly) for each feed
+- [ ] I can configure batch processing parameters (batch size, processing intervals)
+- [ ] I can test connections to external TAXII servers before saving configurations
+- [ ] I can view the status and health of all configured external sources
+- [ ] I can enable/disable specific external feeds without deleting their configuration
+- [ ] I can set data retention policies for consumed external intelligence
 
-#### **AC1.2** - Source Configuration Management (Functional)
-- I can configure external sources with:
-  - Collection schedules (real-time, hourly, daily, weekly)
-  - Data type filters (IoCs, TTPs, malware families, campaigns)
-  - Quality thresholds and confidence levels
-  - Industry relevance filters
-  - Geographic and language preferences
-  - Rate limiting and API quota management
-
-#### **AC1.3** - Source Health Monitoring (Functional)
-- The system continuously monitors external source health:
-  - Connection status and availability
-  - Data quality metrics and validation rates
-  - Update frequency and freshness indicators
-  - Error rates and authentication issues
-  - Performance metrics and response times
-
-#### **AC1.4** - Source Authentication and Security (Security)
-- Secure handling of external source credentials:
-  - Encrypted storage of API keys and certificates
-  - Certificate-based authentication for TAXII sources
-  - OAuth 2.0 support for modern APIs
-  - Automatic credential rotation where supported
-  - Access logging and audit trails
-
-### 2. Ingest and Validate External Feed Data
-
-#### **AC2.1** - Automated Data Ingestion (Functional)
-- The CRISP System automatically ingests data from configured sources:
-  - TAXII 2.1 collection polling
-  - REST API endpoint polling with basic pagination support
-  - File-based imports (STIX bundles, CSV, JSON)
-  - Scheduled batch processing for external sources
-  - Basic error handling and retry mechanisms
-
-#### **AC2.2** - STIX/TAXII Data Validation (Functional)
-- All ingested data undergoes comprehensive validation:
-  - STIX 2.1 schema compliance verification
-  - TAXII protocol compliance checking
-  - Data integrity and completeness validation
-  - Duplicate detection and deduplication
-  - Malformed data rejection with detailed error reporting
-
-#### **AC2.3** - Content Quality Assessment (Functional)
-- Automated quality assessment of ingested threat intelligence:
-  - Confidence score calculation based on source reputation
-  - Freshness evaluation and age-based scoring
-  - Relevance scoring based on organizational context
-  - False positive likelihood assessment
-  - Cross-reference validation with multiple sources
-
-#### **AC2.4** - Data Enrichment and Normalization (Functional)
-- Enhancement of ingested data for consistency:
-  - Standardization of indicator formats and classifications
-  - Geographic and organizational attribution enhancement
-  - MITRE ATT&CK framework mapping for TTPs
-  - Industry tag assignment based on targeting patterns
-  - Risk scoring and prioritization assignment
-
-### 3. Curate Intelligence for Publication
-
-#### **AC3.1** - Intelligence Collection and Curation (Functional)
-- As a Security Analyst, I can curate threat intelligence from multiple sources:
-  - Manual entry of indicators discovered during incident response
-  - Selection and validation of relevant external feed data
-  - Correlation of related indicators and attack campaigns
-  - Addition of organizational context and attribution
-  - Quality review and confidence level assignment
-
-#### **AC3.2** - Content Enhancement and Analysis (Functional)
-- I can enhance curated intelligence with:
-  - Detailed descriptions and contextual information
-  - Relationships between indicators, TTPs, and campaigns
-  - Kill chain mapping and attack timeline construction
-  - Impact assessment and business risk evaluation
-  - Mitigation recommendations and detection rules
-
-#### **AC3.3** - Collaborative Curation Workflow (Functional)
-- Support for team-based intelligence curation:
-  - Assignment of curation tasks to team members
-  - Peer review and validation workflows
-  - Version control and change tracking
-  - Approval processes for high-sensitivity intelligence
-  - Collaborative editing and annotation capabilities
-
-#### **AC3.4** - Source Attribution and Provenance (Functional)
-- Proper attribution and provenance tracking:
-  - Original source identification and citation
-  - Chain of custody documentation
-  - Analyst contributions and modifications tracking
-  - Legal and sharing restrictions compliance
-  - Source reliability and trust level documentation
-
-### 4. Configure Published Feeds and Access
-
-#### **AC4.1** - Feed Publication Configuration (Functional)
-- As an Administrator, I can configure organizational feed publishing:
-  - Feed metadata definition (name, description, categories)
-  - Target audience specification (public, partners, specific organizations)
-  - Access control policies and trust level requirements
-  - Data sharing restrictions and anonymization policies
-  - Publication schedules and update frequencies
-
-#### **AC4.2** - Access Control Management (Functional)
-- Granular access control for published feeds:
-  - Organization-level access permissions
-  - Role-based access within organizations
-  - Time-based access restrictions and expiration
-  - Geographic access limitations
-  - API rate limiting and quota management
-
-#### **AC4.3** - Feed Customization and Filtering (Functional)
-- Customizable feed content for different audiences:
-  - Subscriber-specific data filtering
-  - Trust-level based anonymization application
-  - Industry-specific content curation
-  - Threat type and severity filtering
-  - Historical data access controls
-
-#### **AC4.4** - Subscription Management (Functional)
-- Management of feed subscriptions and subscribers:
-  - Subscription request approval workflows
-  - Subscriber onboarding and verification
-  - Usage monitoring and compliance tracking
-  - Subscription modification and termination
-  - Billing and commercial feed management (if applicable)
-
-### 5. Serve Published Organizational Feed
-
-#### **AC5.1** - TAXII Server Implementation (Functional)
-- The CRISP System provides TAXII 2.1 compliant server endpoints:
-  - Discovery service for available collections
-  - Collection management and metadata serving
-  - Object retrieval with filtering and pagination
-  - Manifest generation for collection contents
-  - Status monitoring and health checks
-
-#### **AC5.2** - REST API Feed Serving (Functional)
-- RESTful API endpoints for feed consumption:
-  - JSON-formatted threat intelligence data
-  - Flexible query parameters and filtering
-  - Pagination support for large datasets
-  - Real-time updates via webhooks or server-sent events
-  - OpenAPI specification and documentation
-
-#### **AC5.3** - Feed Format Support (Functional)
-- Multiple output formats for different consumer needs:
-  - STIX 2.1 bundles and objects
-  - Custom JSON schemas for specific use cases
-  - CSV exports for spreadsheet analysis
-  - IOC formats for security tool integration
-  - MISP event format for MISP platform integration
-
-#### **AC5.4** - Performance and Scalability (Non-Functional)
-- High-performance feed serving capabilities:
-  - Response times under 2 seconds for standard queries
-  - Support for 100+ concurrent feed consumers
-  - Efficient caching and content delivery
-  - Optimized database queries and indexing
-  - Resource monitoring and capacity planning
-
-### 6. Consume Published Feed (External)
-
-#### **AC6.1** - Feed Discovery and Subscription (Functional)
-- As an External System, I can discover and subscribe to CRISP feeds:
-  - TAXII discovery service integration
-  - Feed catalog browsing with search and filtering
-  - Subscription request submission with authentication
-  - Automated subscription renewal and management
-  - Subscription status monitoring and notifications
-
-#### **AC6.2** - Automated Feed Consumption (Functional)
-- Seamless integration for external systems:
-  - TAXII client implementation for automated polling
-  - Webhook subscriptions for real-time updates
-  - Incremental updates and delta synchronization
-  - Error handling and retry mechanisms
-  - Content validation and integrity checking
-
-#### **AC6.3** - Data Integration Support (Functional)
-- Support for basic integration scenarios:
-  - Standard REST API endpoints for custom applications
-  - STIX/TAXII client integration examples
-  - Simple data export capabilities (JSON, CSV)
-  - Basic webhook support for real-time updates
-  - Documentation and code samples for common integrations
-
-#### **AC6.4** - Consumer Analytics and Feedback (Functional)
-- Basic analytics and feedback mechanisms for feed consumers:
-  - Usage statistics and consumption patterns
-  - Data quality feedback and false positive reporting
-  - Request tracking and performance monitoring
-  - Simple consumer feedback collection
-  - Basic improvement suggestions
-
-### 7. Feed Quality and Validation
-
-#### **AC7.1** - Content Validation Pipeline (Functional)
-- Comprehensive validation before publication:
-  - Schema validation for STIX compliance
-  - Business logic validation for data consistency
-  - Duplicate detection and conflict resolution
-  - Source verification and attribution checking
-  - Automated testing with synthetic data
-
-#### **AC7.2** - Quality Metrics and Monitoring (Functional)
-- Continuous quality monitoring and improvement:
-  - False positive and false negative tracking
-  - Consumer feedback integration and analysis
-  - Source reliability scoring and reputation management
-  - Data freshness and relevance metrics
-  - Performance impact assessment on consumer systems
-
-#### **AC7.3** - Automated Quality Control (Functional)
-- Basic automated quality enhancement:
-  - Simple confidence scoring algorithms
-  - Duplicate detection and basic anomaly identification
-  - Format validation and standardization
-  - Basic pattern recognition for related indicators
-  - Foundation for future AI-powered enhancements
-
-### 8. Performance and Monitoring
-
-#### **AC8.1** - Real-Time Monitoring (Non-Functional)
-- Comprehensive system monitoring:
-  - Feed ingestion rates and processing times
-  - API response times and availability metrics
-  - Error rates and failure analysis
-  - Resource utilization and capacity planning
-  - Security incident detection and alerting
-
-#### **AC8.2** - Analytics and Reporting (Functional)
-- Detailed analytics for operational insights:
-  - Feed consumption statistics and trends
-  - Source performance and reliability reports
-  - Threat landscape analysis and intelligence summaries
-  - User activity and engagement metrics
-  - ROI analysis for threat intelligence investments
+### Definition of Done:
+- External TAXII source configuration interface implemented
+- Connection testing functionality working
+- Scheduled consumption using Celery tasks
+- Health monitoring dashboard for external sources
+- Authentication management for different source types
+- Admin documentation for feed configuration
 
 ---
 
-## Assumptions & Pre-conditions
+## User Story 2: Admin Monitors Feed Consumption Performance
 
-- Organizations have established threat intelligence collection and analysis capabilities
-- External threat intelligence sources provide data in standard formats (STIX/TAXII)
-- Single-server infrastructure supports moderate-volume data transfer and processing
-- Organizations have defined data classification and sharing policies
-- Legal frameworks permit the sharing of threat intelligence data
-- Technical staff have adequate training on threat intelligence concepts and tools
+**As a** CRISP System Administrator  
+**I want** to monitor the performance and status of external threat feed consumption  
+**So that** I can ensure the system is successfully ingesting threat intelligence and troubleshoot any issues.
+
+### Acceptance Criteria:
+- [ ] I can view real-time consumption statistics (items processed, success rates, processing times)
+- [ ] I can see the last successful sync time for each external feed
+- [ ] I can view error logs when consumption fails or encounters issues
+- [ ] I can manually trigger immediate consumption from specific sources
+- [ ] I can receive alerts when feeds fail to sync for extended periods
+- [ ] I can view detailed statistics about data types consumed (indicators vs TTPs)
+- [ ] I can monitor system resource usage during consumption operations
+- [ ] I can generate consumption reports for management and compliance
+
+### Definition of Done:
+- Comprehensive monitoring dashboard
+- Real-time statistics and status indicators
+- Error logging and alerting system
+- Manual trigger functionality
+- Resource usage monitoring
+- Automated reporting capabilities
+
+---
+
+## User Story 3: Publisher Reviews and Approves External Intelligence
+
+**As a** Threat Intelligence Publisher  
+**I want** to review external threat intelligence before it's made available to viewers  
+**So that** I can ensure data quality and relevance for my organization's security needs.
+
+### Acceptance Criteria:
+- [ ] I can view newly consumed external threat intelligence in a review queue
+- [ ] I can see the source and confidence level of external intelligence
+- [ ] I can approve, reject, or modify external indicators before publication
+- [ ] I can add organizational context or tags to external intelligence
+- [ ] I can batch approve multiple items that meet certain criteria
+- [ ] I can set up automatic approval rules for trusted sources
+- [ ] I can merge duplicate indicators from multiple external sources
+- [ ] I can assign external intelligence to specific internal threat feeds
+
+### Definition of Done:
+- Review queue interface for external intelligence
+- Approval workflow with batch operations
+- Automatic approval rule configuration
+- Duplicate detection and merging capabilities
+- Source attribution and confidence tracking
+- Integration with internal threat feed management
+
+---
+
+## User Story 4: Viewer Accesses External Threat Intelligence
+
+**As a** Threat Intelligence Viewer  
+**I want** to access and search external threat intelligence that has been consumed by the platform  
+**So that** I can incorporate external insights into my organization's threat analysis and defense strategies.
+
+### Acceptance Criteria:
+- [ ] I can browse external threat intelligence in the main threat intelligence interface
+- [ ] I can filter threat data by external source (AlienVault OTX, MISP feeds, etc.)
+- [ ] I can see clear attribution showing which external source provided each indicator
+- [ ] I can search across both internal and external threat intelligence simultaneously
+- [ ] I can view the freshness/age of external intelligence data
+- [ ] I can export external intelligence in standard formats (CSV, STIX, JSON)
+- [ ] I can subscribe to notifications when new external intelligence matches my interests
+- [ ] I can see confidence scores and reliability ratings for external sources
+
+### Definition of Done:
+- Integrated viewing interface for internal and external intelligence
+- Source filtering and attribution display
+- Unified search across all intelligence sources
+- Export functionality for external data
+- Notification system for relevant external intelligence
+- Confidence and reliability indicators
+
+---
+
+## User Story 5: Admin Manages Data Quality and Deduplication
+
+**As a** CRISP System Administrator  
+**I want** to manage data quality and prevent duplicates when consuming external threat feeds  
+**So that** the platform maintains high-quality, clean threat intelligence data.
+
+### Acceptance Criteria:
+- [ ] I can configure deduplication rules based on STIX IDs, indicator values, and hashes
+- [ ] I can view statistics on duplicates detected and handled
+- [ ] I can set up data validation rules for incoming external intelligence
+- [ ] I can configure automatic cleanup of outdated external intelligence
+- [ ] I can manually review and resolve duplicate conflicts when automatic resolution fails
+- [ ] I can blacklist specific indicators or sources that provide low-quality data
+- [ ] I can configure data enrichment rules to enhance external intelligence
+- [ ] I can track data lineage showing how external intelligence flows through the system
+
+### Definition of Done:
+- Automated deduplication system with configurable rules
+- Data validation framework for external intelligence
+- Cleanup mechanisms for outdated data
+- Blacklisting and quality control features
+- Data lineage tracking and reporting
+- Manual conflict resolution interface
+
+---
+
+## User Story 6: Publisher Manages External Feed Integration with Internal Feeds
+
+**As a** Threat Intelligence Publisher  
+**I want** to integrate external threat intelligence with our internal threat feeds  
+**So that** viewers receive a comprehensive view of threats combining internal analysis with external intelligence.
+
+### Acceptance Criteria:
+- [ ] I can create mixed feeds containing both internal and external intelligence
+- [ ] I can configure which external sources contribute to specific internal feeds
+- [ ] I can set priority levels for external vs internal intelligence in mixed feeds
+- [ ] I can add organizational analysis and context to external intelligence
+- [ ] I can create threat campaigns that combine indicators from multiple external sources
+- [ ] I can apply organizational anonymization policies to external intelligence before sharing
+- [ ] I can track the provenance of intelligence in mixed feeds
+- [ ] I can configure automatic feed updates when new external intelligence arrives
+
+### Definition of Done:
+- Mixed feed creation and management interface
+- Priority and weighting system for different intelligence sources
+- Contextual annotation capabilities for external intelligence
+- Campaign creation using multi-source intelligence
+- Provenance tracking for mixed intelligence
+- Automated feed update mechanisms
+
+---
+
+## User Story 7: Admin Ensures Compliance and Security for External Sources
+
+**As a** CRISP System Administrator  
+**I want** to ensure that external threat feed consumption complies with security policies and regulations  
+**So that** the organization maintains security standards while benefiting from external intelligence.
+
+### Acceptance Criteria:
+- [ ] I can configure network security settings for external TAXII connections
+- [ ] I can audit all external intelligence consumption activities
+- [ ] I can apply data classification labels to external intelligence
+- [ ] I can configure retention policies specific to external intelligence sources
+- [ ] I can ensure external intelligence meets organizational data quality standards
+- [ ] I can track and report on external source reliability and accuracy over time
+- [ ] I can implement emergency disconnection procedures for compromised external sources
+- [ ] I can configure compliance reporting for external intelligence consumption
+
+### Definition of Done:
+- Network security controls for external connections
+- Comprehensive audit logging and reporting
+- Data classification and retention policy enforcement
+- Source reliability tracking and scoring
+- Emergency response procedures for source security incidents
+- Compliance reporting framework
+
+---
+
+## User Story 8: Viewer Understands External Intelligence Context and Reliability
+
+**As a** Threat Intelligence Viewer  
+**I want** to understand the context, reliability, and freshness of external threat intelligence  
+**So that** I can make informed decisions about how to act on external intelligence data.
+
+### Acceptance Criteria:
+- [ ] I can see clear indicators showing which intelligence came from external sources
+- [ ] I can view source reliability scores based on historical accuracy
+- [ ] I can see how recently external intelligence was collected and processed
+- [ ] I can access original source attribution and links where available
+- [ ] I can view confidence levels assigned by both external sources and internal analysis
+- [ ] I can see correlation analysis showing how external intelligence relates to internal data
+- [ ] I can access documentation about each external source's methodology and focus areas
+- [ ] I can provide feedback on external intelligence accuracy to improve source scoring
+
+### Definition of Done:
+- Clear visual indicators for external vs internal intelligence
+- Source reliability scoring and display system
+- Timestamp and freshness indicators
+- Source attribution and documentation links
+- Confidence level aggregation and display
+- Correlation analysis between external and internal intelligence
+- User feedback system for intelligence quality assessment
+
+---
+
+## Technical User Stories
+
+### Technical Story 1: STIX/TAXII Protocol Implementation
+
+**As a** Software Developer  
+**I want** to implement robust STIX 2.1 and TAXII 2.1 protocol support  
+**So that** the system can reliably consume threat intelligence from standard external sources.
+
+#### Acceptance Criteria:
+- [ ] TAXII 2.1 client implementation with full protocol compliance
+- [ ] STIX 2.1 object parsing and validation
+- [ ] Support for various TAXII authentication methods
+- [ ] Error handling for network issues and malformed data
+- [ ] Efficient batch processing for large intelligence feeds
+
+### Technical Story 2: Scalable Processing Architecture
+
+**As a** Software Developer  
+**I want** to implement a scalable architecture for processing external intelligence  
+**So that** the system can handle high volumes of external threat data without performance degradation.
+
+#### Acceptance Criteria:
+- [ ] Asynchronous processing using Celery for background consumption
+- [ ] Configurable batch sizes for different external sources
+- [ ] Memory-efficient streaming processing for large datasets
+- [ ] Database optimization for high-volume intelligence storage
+- [ ] Performance monitoring and alerting for processing bottlenecks
 
 ---
