@@ -158,19 +158,6 @@
 
 ---
 
-## Technical User Stories
-
-### Technical Story 1: STIX/TAXII Protocol Implementation
-
-**As a** Software Developer  
-**I want** to implement robust STIX 2.1 and TAXII 2.1 protocol support  
-**So that** the system can reliably consume threat intelligence from standard external sources.
-
-- [ ] TAXII 2.1 client implementation with full protocol compliance
-- [ ] STIX 2.1 object parsing and validation
-- [ ] Support for various TAXII authentication methods
-- [ ] Error handling for network issues and malformed data
-- [ ] Efficient batch processing for large intelligence feeds
 
 
----
+
