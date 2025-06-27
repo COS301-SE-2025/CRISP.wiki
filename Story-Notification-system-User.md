@@ -10,7 +10,7 @@
 
 ## User Story 1: Threat Feed Subscription Management
 
-**As a** Security Analyst at a university  
+**As a** Viewer at a university  
 **I want** to subscribe to relevant threat intelligence feeds  
 **So that** I can stay informed about threats targeting educational institutions.
 
@@ -32,7 +32,7 @@
 
 ## User Story 2: High-Priority Threat Alerts
 
-**As a** Chief Information Security Officer (CISO)  
+**As a** Admin 
 **I want** to receive immediate email alerts for high-severity threat indicators  
 **So that** I can mobilize my security team to address critical threats quickly.
 
@@ -56,7 +56,7 @@
 
 ## User Story 3: Batch Notification Management
 
-**As a** Threat Intelligence Analyst  
+**As a** Publisher
 **I want** multiple related threat updates to be grouped into summary emails  
 **So that** I don't get overwhelmed by individual notifications for each indicator.
 
@@ -80,7 +80,7 @@
 
 ## User Story 4: Cross-Institutional Threat Sharing
 
-**As a** Security Operations Center (SOC) Manager  
+**As a** Admin 
 **I want** to share threat intelligence with trusted partner institutions  
 **So that** we can collectively defend against common threat actors.
 
@@ -104,7 +104,7 @@
 
 ## User Story 5: Smart Infrastructure-Based Alerting
 
-**As a** Network Security Engineer  
+**As a** Viewer 
 **I want** to receive alerts only for threats that are relevant to my infrastructure  
 **So that** I can focus on threats that actually affect my organization.
 
@@ -128,7 +128,7 @@
 
 ## User Story 6: Real-time Feed Update Notifications
 
-**As a** Cybersecurity Researcher  
+**As a** Viewer  
 **I want** to be notified when threat feeds I follow are updated  
 **So that** I can access the latest threat intelligence for my research.
 
@@ -152,7 +152,7 @@
 
 ## User Story 7: System Health Monitoring
 
-**As a** CRISP System Administrator  
+**As a** Admin 
 **I want** to receive alerts when the notification system has issues  
 **So that** I can ensure users continue to receive critical threat intelligence.
 
@@ -176,7 +176,7 @@
 
 ## User Story 8: Notification Customization
 
-**As a** IT Security Director  
+**As a** Viewer 
 **I want** to customize notification templates and recipients  
 **So that** alerts match my organization's communication standards and reach the right people.
 
@@ -198,87 +198,3 @@
 
 ---
 
-## Technical User Stories
-
-### Technical Story 1: Observer Pattern Implementation
-
-**As a** Software Developer  
-**I want** to implement the Observer pattern according to the UML diagram  
-**So that** the system can efficiently notify multiple observers of threat feed changes.
-
-### Acceptance Criteria:
-- [ ] Subject interface defines attach/detach/notify methods
-- [ ] Observer interface defines update method
-- [ ] ThreatFeedSubject implements Subject interface
-- [ ] Multiple observer types can subscribe to the same feed
-- [ ] Observers are notified of all relevant feed events
-- [ ] System handles observer failures gracefully
-
-### Technical Story 2: SMTP2Go Integration
-
-**As a** Software Developer  
-**I want** to integrate SMTP2Go for reliable email delivery  
-**So that** threat notifications reach recipients consistently.
-
-### Acceptance Criteria:
-- [ ] SMTP2Go API integration with proper error handling
-- [ ] Email templates render correctly in major email clients
-- [ ] Delivery status tracking and retry mechanisms
-- [ ] Rate limiting to comply with SMTP2Go limits
-- [ ] Configuration management for API credentials
-- [ ] Comprehensive logging of email operations
-
----
-
-## Acceptance Criteria Summary
-
-### Functional Requirements Met:
-- Real-time threat intelligence notifications
-- Email delivery via SMTP2Go integration
-- Observer pattern implementation following UML diagram
-- Batch processing for efficient communication
-- Priority-based alert routing
-- Infrastructure-aware alerting
-- Cross-institutional threat sharing
-
-### Non-Functional Requirements Met:
-- Professional email templates and formatting
-- Configurable notification preferences
-- System health monitoring and error handling
-- Scalable architecture supporting multiple observers
-- Audit logging for compliance and troubleshooting
-- Performance optimization for high-volume notifications
-
-### User Experience Requirements Met:
-- Intuitive subscription management
-- Clear, actionable alert emails
-- Customizable notification preferences
-- Professional appearance suitable for academic environment
-- Mobile-friendly email templates
-- Accessible design following WCAG guidelines
-
----
-
-## Definition of Ready
-
-For each user story to be considered ready for development:
-- Acceptance criteria are clearly defined and testable
-- Dependencies on other stories are identified
-- Technical approach is documented
-- UX/UI requirements are specified
-- API contracts are defined
-- Test scenarios are outlined
-
-## Definition of Done
-
-For each user story to be considered complete:
-- All acceptance criteria are met
-- Unit tests are written and passing
-- Integration tests are written and passing
-- Code review is completed
-- Documentation is updated
-- Feature is deployed to staging environment
-- User acceptance testing is completed
-- Performance testing is completed (where applicable)
-- Security testing is completed
-- Feature is ready for production deployment
