@@ -32,7 +32,7 @@
 
 ## User Story 2: High-Priority Threat Alerts
 
-**As a** Admin 
+**As a** Viewer
 **I want** to receive immediate email alerts for high-severity threat indicators  
 **So that** I can mobilize my security team to address critical threats quickly.
 
@@ -56,7 +56,7 @@
 
 ## User Story 3: Batch Notification Management
 
-**As a** Publisher
+**As a** User of the platform , meaning any role
 **I want** multiple related threat updates to be grouped into summary emails  
 **So that** I don't get overwhelmed by individual notifications for each indicator.
 
@@ -80,7 +80,7 @@
 
 ## User Story 4: Cross-Institutional Threat Sharing
 
-**As a** Admin 
+**As a** Publisher
 **I want** to share threat intelligence with trusted partner institutions  
 **So that** we can collectively defend against common threat actors.
 
