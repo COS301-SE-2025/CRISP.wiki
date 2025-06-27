@@ -1,6 +1,6 @@
 # CRISP Observer Pattern User Stories
 
-## Epic: Real-time Threat Intelligence Notification System
+## Real-time Threat Intelligence Notification System
 
 **As a** cybersecurity professional working in an educational institution  
 **I want** to receive real-time notifications when relevant threat intelligence is shared  
