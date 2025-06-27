@@ -1,6 +1,6 @@
 # CRISP User Management System User Stories
 
-**Epic: Role-Based User Management for Threat Intelligence Platform**
+**Role-Based User Management for Threat Intelligence Platform**
 
 As cybersecurity professionals with different roles and responsibilities  
 I want a user management system that provides appropriate access and functionality based on my organizational role  
