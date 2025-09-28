@@ -142,7 +142,6 @@ So that I can effectively contribute to threat intelligence operations while mai
 - I can browse available threat intelligence feeds for my organization
 - I can search and filter threat intelligence by type, severity, and date
 - I can view detailed threat information including indicators and context
-- I can bookmark important threats for future reference
 - I can receive notifications about new high-priority threats
 - I can export threat data in standard formats for analysis
 - I can access threat intelligence through mobile devices
